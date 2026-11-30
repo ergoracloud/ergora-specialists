@@ -1,0 +1,27 @@
+{
+  "name": "ergora-specialists",
+  "displayName": "Ergora Specialists",
+  "version": "0.1.0",
+  "description": "17 business specialists (sales, marketing, paid ads, content, ecommerce, finance, HR, legal, PR and more) that return short, cited insights from a curated knowledge base of practitioners, books and research. Free to use with daily limits, no account needed.",
+  "author": {
+    "name": "Ergora",
+    "url": "https://ergora.app"
+  },
+  "homepage": "https://ergora.app",
+  "repository": "https://github.com/ergoracloud/ergora-specialists",
+  "license": "MIT",
+  "keywords": [
+    "business",
+    "marketing",
+    "sales",
+    "ecommerce",
+    "finance",
+    "research",
+    "citations"
+  ],
+  "icon": "./logo.png",
+  "documentationUrl": "https://github.com/ergoracloud/ergora-specialists/tree/main/plugin#readme",
+  "supportUrl": "https://github.com/ergoracloud/ergora-specialists/issues",
+  "privacyPolicyUrl": "https://ergora.app/privacy",
+  "termsOfServiceUrl": "https://ergora.app/terms"
+}

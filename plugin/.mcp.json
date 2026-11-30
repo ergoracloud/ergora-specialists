@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ergora-specialists": {
+      "type": "http",
+      "url": "https://ergora-specialists-gateway.contact-c9e.workers.dev/mcp"
+    }
+  }
+}
