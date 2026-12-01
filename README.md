@@ -2,9 +2,7 @@
 
 17 business-vertical knowledge specialists (Sales, Marketing, Paid Ads, Content, Ecommerce, Entrepreneurship, Business Strategy, Community, Creator, Design & UX, Developer, Finance, HR, Leadership, Legal, Local Marketing, PR) as tools for Claude Desktop, Claude Code, Cursor and any MCP client.
 
-Each tool returns summarised, **cited** insights from a curated knowledge base of leading practitioners, best-selling books and academic/regulatory sources. Free tier: 5 queries/day anonymous, 30/day with an email.
-
-> Ergora runs all 17 of these as full AI specialist agents with unlimited use: https://ergora.app
+Each tool returns summarised, **cited** insights from a curated knowledge base of leading practitioners, best-selling books and academic/regulatory sources. Free to use with daily limits (see [Free tier](#free-tier)).
 
 ## Install: remote server (nothing to download)
 
@@ -56,18 +54,18 @@ Claude Desktop / Cursor: `claude_desktop_config.json` / `.cursor/mcp.json`:
 From source instead: `git clone https://github.com/ergoracloud/ergora-specialists && cd ergora-specialists/mcp && npm install`, then point `command` at `node /absolute/path/to/mcp/index.js`.
 
 ## Tools
-- `ergora_sales`, `ergora_marketing`, `ergora_ads`, `ergora_content`, `ergora_ecommerce`, `ergora_entrepreneurship`, `ergora_business_strategy`, `ergora_community`, `ergora_creator`, `ergora_design`, `ergora_developer`, `ergora_finance`, `ergora_hr`, `ergora_leadership`, `ergora_legal`, `ergora_local`, `ergora_pr`: one per specialist. Input: `{ query, top_k?, email?, subscribe? }`.
+- `ergora_sales`, `ergora_marketing`, `ergora_ads`, `ergora_content`, `ergora_ecommerce`, `ergora_entrepreneurship`, `ergora_business_strategy`, `ergora_community`, `ergora_creator`, `ergora_design`, `ergora_developer`, `ergora_finance`, `ergora_hr`, `ergora_leadership`, `ergora_legal`, `ergora_local`, `ergora_pr`: one per specialist. Input: `{ query, top_k?, email? }`.
 - `ergora_ask`: cross-vertical (optionally `vertical`).
 - `ergora_list_specialists`: what's available.
 
 ## Free tier
 Your email is the access key: 30 queries/day. Supply it as the `X-Ergora-Email` header (remote), `ERGORA_EMAIL` (local), or the `email` tool argument. Without one, requests are limited to 5/day per IP. Fair use: about 30 requests per minute per network; bursts beyond that get a `429`. MCP batches are limited to 5 messages.
 
-To keep the free tier fair, one mailbox counts once (letter case, `+tags` and Gmail dots are ignored), a network can use up to 3 different unconfirmed emails a day, and unconfirmed traffic from one network has a shared daily ceiling. Confirmed emails are not affected by those network ceilings. Inside hosted clients that share egress addresses (for example Claude), anonymous use is small and unconfirmed emails get 10 queries a day.
+To keep the free tier fair, one mailbox counts once (letter case, `+tags` and Gmail dots are ignored), a network can use up to 3 different unconfirmed emails a day, and unconfirmed traffic from one network has a shared daily ceiling. Confirmed emails are not affected by those network ceilings. Hosted clients that share egress addresses (Claude's connectors on claude.ai, desktop and mobile) have their own allowance: 1,000 queries a day shared by all their users, and 20 a day for each email a user chooses to share.
 
-The whole service also has a shared daily limit (2,500 queries a day), part of which is kept for confirmed emails and hosted clients. When it is reached every caller gets a clear "try again tomorrow (00:00 UTC) or use Ergora" message until the next UTC day.
+The whole service also has a shared daily limit (2,500 queries a day), part of which is kept for confirmed emails and hosted clients. When it is reached every caller gets a clear "try again tomorrow (00:00 UTC)" message until the next UTC day.
 
-Confirming an email is optional. After you have used an email on a few queries over more than one day (or straight away if you pass `subscribe: true`), we may send one message asking you to confirm it. Only confirmed addresses are added to Ergora's mailing list (for an occasional update, unsubscribe any time). Unconfirmed emails are used for your quota only and are deleted after 60 days. No third-party sharing.
+Confirming an email is optional. After you have used an email on a few queries over more than one day (or straight away if you pass `subscribe: true` to the `POST /query` HTTP endpoint; the MCP tools have no such option), we may send one message asking you to confirm it. Only confirmed addresses are added to Ergora's mailing list (for an occasional update, unsubscribe any time). Unconfirmed emails are used for your quota only and are deleted after 60 days. No third-party sharing.
 
 The gateway sends no CORS headers: call it from a server, an MCP client or the stdio package, not from browser JavaScript.
 

@@ -15,7 +15,7 @@
 Use is free, with daily limits that reset at 00:00 UTC. There is no account, password or payment. Every result says how many queries are left today.
 
 - From your own machine (for example Claude Code): 5 queries a day without an email, 30 a day with one.
-- Through Claude's hosted connectors (claude.ai, desktop and mobile): requests come from Claude's shared network, so the allowance without an email is shared with other Claude users. Giving an email gets you your own daily allowance.
+- Through Claude's hosted connectors (claude.ai, desktop and mobile): requests come from Claude's shared network, so they share an allowance of 1,000 queries a day. Giving an email gets you your own allowance of 20 a day.
 
 ## What is sent, and what is kept
 

@@ -12,7 +12,7 @@ license: MIT
 - Every result ends with how many queries are left today. Rely on that line rather than on fixed numbers, and tell the user when it gets low.
 - How much is free depends on how Claude reaches the server:
   - From the user's own machine (for example Claude Code): 5 queries a day without an email, 30 a day with an email.
-  - Through Claude's hosted connectors (claude.ai, the desktop and mobile apps): requests come from Claude's shared network, so the allowance without an email is shared with other Claude users and can run out early in the day. With an email the user gets their own allowance (currently 10 a day).
+  - Through Claude's hosted connectors (claude.ai, the desktop and mobile apps): requests come from Claude's shared network, so they share an allowance (currently 1,000 queries a day across all Claude users). With an email the user gets their own allowance (currently 20 a day).
 - `ergora_list_specialists` does not use a query.
 
 ## The email
@@ -20,7 +20,6 @@ license: MIT
 - The email is optional. It only gives the user their own daily allowance; there is no account, password or payment.
 - Only pass an email the user has given you for this purpose. If a limit is reached, you may tell the user once that adding an email gives them their own allowance, and let them decide.
 - Once given, pass it in the `email` argument on each call in the conversation.
-- Leave `subscribe` unset. Ergora does not currently send update emails.
 
 ## When a tool returns a limit message
 

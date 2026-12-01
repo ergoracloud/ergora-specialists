@@ -38,7 +38,7 @@ The `ergora-specialists` connector has one tool per business area. Each tool sea
 - Pass the user's question as `query`, rewritten as a clear, specific search ("how to reduce Shopify cart abandonment with email" rather than "help").
 - Leave `top_k` at the default 5 unless the user wants a broad survey (up to 10).
 - One call is usually enough. Each call uses one of the user's free daily queries, so do not call several tools for the same point.
-- Do not pass `email` or `subscribe` unless the user has given their email for that purpose (see the `ergora-free-limits` skill).
+- Do not pass `email` unless the user has given their email for that purpose (see the `ergora-free-limits` skill).
 
 ## 3. Answer
 

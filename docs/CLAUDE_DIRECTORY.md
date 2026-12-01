@@ -15,6 +15,8 @@ Checks done: `claude plugin validate` passes once the listing fields are removed
 
 ## Gaps to close before submitting
 
+Status 1 Dec 2026 (Tom's decisions): 1, 2, 3 and 4 are fixed in this branch (Worker 0.4.4, not deployed). Hosted Claude traffic now gets 1,000 queries a day shared and 20 a day per email, inside the 2,500 cap. 6 is drafted in ergora-app branch `docs/privacy-specialists` (not pushed). 5 (DNS) is on hold.
+
 Blocking or likely to fail review:
 
 1. **Promotional text in tool responses.** On every limit error the server appends "Ergora runs all 17 of these specialists as full AI agents with unlimited use: https://ergora.app" (`worker/src/errors.ts`, `upgradeLine`), and two other errors say "or use the full specialists in Ergora". Policy 4.C bars software that serves promotional content, and review rejects descriptions that promote products. "Unlimited use" is also no longer true: Ergora is sold as credit plans. The repo README's top line repeats it. Fix: drop the upgrade line and the "use Ergora" tails; keep the attribution line on results.
