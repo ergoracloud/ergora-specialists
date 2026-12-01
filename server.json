@@ -31,7 +31,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://ergora-specialists-gateway.contact-c9e.workers.dev/mcp",
+      "url": "https://mcp.ergora.app/mcp",
       "headers": [
         {
           "name": "X-Ergora-Email",

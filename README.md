@@ -6,11 +6,11 @@ Each tool returns summarised, **cited** insights from a curated knowledge base o
 
 ## Install: remote server (nothing to download)
 
-Server URL: **`https://ergora-specialists-gateway.contact-c9e.workers.dev/mcp`** (MCP Streamable HTTP, no auth)
+Server URL: **`https://mcp.ergora.app/mcp`** (MCP Streamable HTTP, no auth)
 
 **Claude Code**
 ```bash
-claude mcp add --transport http ergora-specialists https://ergora-specialists-gateway.contact-c9e.workers.dev/mcp --header "X-Ergora-Email: you@company.com"
+claude mcp add --transport http ergora-specialists https://mcp.ergora.app/mcp --header "X-Ergora-Email: you@company.com"
 ```
 
 **Claude Desktop / claude.ai**: Settings, Connectors, *Add custom connector*, then paste the server URL. There is no login step; when Claude asks, give it your email to unlock 30 queries/day (it passes it in the tool's `email` argument).
@@ -20,7 +20,7 @@ claude mcp add --transport http ergora-specialists https://ergora-specialists-ga
 {
   "mcpServers": {
     "ergora-specialists": {
-      "url": "https://ergora-specialists-gateway.contact-c9e.workers.dev/mcp",
+      "url": "https://mcp.ergora.app/mcp",
       "headers": { "X-Ergora-Email": "you@company.com" }
     }
   }

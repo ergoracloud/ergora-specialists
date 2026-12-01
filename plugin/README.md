@@ -4,7 +4,7 @@
 
 ## What is in the plugin
 
-- **Connector:** the Ergora Specialists remote MCP server at `https://ergora-specialists-gateway.contact-c9e.workers.dev/mcp` (Streamable HTTP, no sign-in). It has 19 read-only tools: one per specialist (`ergora_sales`, `ergora_marketing` and so on), `ergora_ask` across all of them, and `ergora_list_specialists`.
+- **Connector:** the Ergora Specialists remote MCP server at `https://mcp.ergora.app/mcp` (Streamable HTTP, no sign-in). It has 19 read-only tools: one per specialist (`ergora_sales`, `ergora_marketing` and so on), `ergora_ask` across all of them, and `ergora_list_specialists`.
 - **Skills:**
   - `ergora-business-question`: picks the right specialist for a question and answers with the sources.
   - `ergora-research-brief`: a short cited brief from two or three specialists.

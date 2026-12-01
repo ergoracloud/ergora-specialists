@@ -4,7 +4,8 @@ name = "ergora-specialists-gateway"
 main = "src/index.ts"
 compatibility_date = "2026-10-01"
 account_id = "c9edb4c8373162e323c2718a364afc62"
-workers_dev = true
+workers_dev = true              # kept on so the old URL keeps working for existing installs
+routes = [{ pattern = "mcp.ergora.app", custom_domain = true }]
 
 [observability]
 enabled = true
@@ -70,7 +71,7 @@ HEALTH_QUERY_TTL_SEC = "1800"
 BURST_PER_MINUTE = "30"         # per network per minute: /query and MCP requests with tools/call (isolate counter + Gate DO)
 HEALTH_PER_MINUTE = "10"        # per network per minute: /health/deep (the KVM2 monitor probes once a minute)
 ATTRIBUTION_URL = "https://ergora.app"
-PUBLIC_BASE_URL = ""            # e.g. "https://mcp.ergora.app" once a custom domain exists; empty = request origin
+PUBLIC_BASE_URL = "https://mcp.ergora.app"  # public origin for confirmation links; empty = request origin
 UPTIME_HUB_URL = "https://uptime-hub.contact-c9e.workers.dev"
 LOOPS_CONFIRM_TEMPLATE_ID = ""  # Loops transactional id for "confirm your email" (data variable: confirmUrl). Empty = no lead emails, no Loops contacts
 
