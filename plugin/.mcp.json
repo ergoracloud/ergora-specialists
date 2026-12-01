@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ergora-specialists": {
+      "type": "http",
+      "url": "https://mcp.ergora.app/mcp"
+    }
+  }
+}

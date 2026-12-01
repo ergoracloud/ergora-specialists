@@ -1,6 +1,6 @@
 // Static configuration shared by every module. Runtime knobs live in wrangler.toml [vars].
 
-export const SERVER_VERSION = "0.4.3";
+export const SERVER_VERSION = "0.4.4";
 export const MCP_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 
 // Embedding model. MUST match sync/kb_v2_sync.py (same model, same pooling, documents without the

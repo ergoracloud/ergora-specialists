@@ -111,7 +111,7 @@ npm run deploy        # = preflight (real D1 id, v2 index, no GCP vars) && wrang
 ## 8. Smoke tests
 
 ```bash
-BASE=https://ergora-specialists-gateway.contact-c9e.workers.dev
+BASE=https://mcp.ergora.app
 curl -s $BASE/health
 curl -s $BASE/health/deep            # "ok": true, and each component shows "ok": true
 curl -s -X POST $BASE/query -H 'content-type: application/json' -d '{"vertical":"ecom","query":"reduce cart abandonment","top_k":3}'
@@ -141,7 +141,7 @@ moved to `/root/archive/`.
 
 Add to `~/claude/uptime/monitor/targets.json`:
 ```json
-{"id":"ergora-specialists","name":"Ergora Specialists MCP","url":"https://ergora-specialists-gateway.contact-c9e.workers.dev/health/deep","host":"Cloudflare","expect":"\"ok\"\\s*:\\s*true"}
+{"id":"ergora-specialists","name":"Ergora Specialists MCP","url":"https://mcp.ergora.app/health/deep","host":"Cloudflare","expect":"\"ok\"\\s*:\\s*true"}
 ```
 Redeploy the monitor on KVM2 (scp `targets.json` to the monitor directory, then `docker compose up -d --force-recreate`).
 
@@ -152,7 +152,7 @@ returns the hub's HTTP status. It needs the `ADMIN_TOKEN` secret (copy on Tom's 
 mode 600); without it the path answers 404. One test a minute. `{"notify": false}` skips Telegram.
 ```bash
 curl -s -X POST -H "Authorization: Bearer $(cat ~/.ergora_mcp_admin_token)" \
-  https://ergora-specialists-gateway.contact-c9e.workers.dev/admin/alert-test
+  https://mcp.ergora.app/admin/alert-test
 ```
 
 ## Rollback

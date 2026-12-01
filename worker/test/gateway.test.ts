@@ -114,7 +114,8 @@ describe("quotas and the daily cap", () => {
     expect(res.status).toBe(429);
     const body = (await res.json()) as { code: string; error: string };
     expect(body.code).toBe("DAILY_LIMIT_REACHED");
-    expect(body.error).toMatch(/Add an email/);
+    expect(body.error).toMatch(/If the user chooses to share an email/);
+    expect(JSON.stringify(body)).not.toMatch(/unlimited|ergora\.app/);
   });
 
   it("gives a hosted-client pool its own larger allowance", async () => {
@@ -137,7 +138,7 @@ describe("quotas and the daily cap", () => {
     const body = (await over.json()) as { code: string; error: string };
     expect(body.code).toBe("SERVICE_DAILY_LIMIT");
     expect(body.error).toMatch(/try again tomorrow/);
-    expect(body.error).toMatch(/https:\/\/ergora\.app/);
+    expect(body.error).not.toMatch(/ergora\.app|unlimited/);
     await postQuery(e, { query: "and another" }, { email: "late2@b.co", ip: "198.51.100.201" });
     const capAlerts = f.hub().filter((c) => JSON.stringify(c.body).includes("specialists_cap"));
     expect(capAlerts).toHaveLength(2);
@@ -241,7 +242,10 @@ describe("remote MCP", () => {
     };
     expect(res.result.isError).toBe(false);
     expect(res.result.content[0].text).toContain(`Source: ${OK_URL}`);
-    expect(res.result.content[0].text).toMatch(/anonymous queries remaining today/);
+    expect(res.result.content[0].text).toMatch(/free queries remaining today/);
+    expect(res.result.content[0].text).not.toMatch(/email/);
+    const schema = (list.result.tools[0] as { inputSchema: { properties: Record<string, unknown> } }).inputSchema;
+    expect(schema.properties).not.toHaveProperty("subscribe");
     const unknown = (await (await rpc(e, "tools/call", { name: "nope", arguments: {} })).json()) as { error: { code: number } };
     expect(unknown.error.code).toBe(-32602);
   });

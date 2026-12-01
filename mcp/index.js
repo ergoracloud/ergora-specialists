@@ -5,7 +5,7 @@ import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { ListToolsRequestSchema, CallToolRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 
-const GATEWAY = (process.env.ERGORA_GATEWAY_URL || "https://ergora-specialists-gateway.contact-c9e.workers.dev").replace(/\/$/, "");
+const GATEWAY = (process.env.ERGORA_GATEWAY_URL || "https://mcp.ergora.app").replace(/\/$/, "");
 const EMAIL = process.env.ERGORA_EMAIL || "";
 
 // tool name -> vertical slug

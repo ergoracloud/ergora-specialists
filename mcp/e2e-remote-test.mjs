@@ -5,7 +5,7 @@
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 
-const url = new URL(process.env.ERGORA_MCP_URL || "https://ergora-specialists-gateway.contact-c9e.workers.dev/mcp");
+const url = new URL(process.env.ERGORA_MCP_URL || "https://mcp.ergora.app/mcp");
 const headers = process.env.ERGORA_EMAIL ? { "X-Ergora-Email": process.env.ERGORA_EMAIL } : {};
 
 const transport = new StreamableHTTPClientTransport(url, { requestInit: { headers } });

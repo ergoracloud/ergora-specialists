@@ -1,0 +1,15 @@
+{
+  "name": "ergora",
+  "owner": {
+    "name": "Ergora",
+    "url": "https://ergora.app"
+  },
+  "description": "Plugins from Ergora.",
+  "plugins": [
+    {
+      "name": "ergora-specialists",
+      "source": "./plugin",
+      "description": "17 business specialists that return short, cited insights from a curated knowledge base."
+    }
+  ]
+}

@@ -11,11 +11,7 @@ const toolInput = {
     top_k: { type: "integer", minimum: 1, maximum: 10, default: 5, description: "How many insights to return (1-10)." },
     email: {
       type: "string",
-      description: "Optional. The user's email. Unlocks the free tier (30 queries a day instead of 5 anonymous). Ask the user once, then pass it on every call.",
-    },
-    subscribe: {
-      type: "boolean",
-      description: "Optional. Set true only if the user explicitly asks for Ergora updates by email. Sends one confirmation link to that address.",
+      description: "Optional. Only if the user offers it: gives them their own daily allowance.",
     },
   },
   required: ["query"],
@@ -53,8 +49,8 @@ export function mcpTools() {
 
 export function formatToolText(env: Env, r: QueryOutcome, vertical: string | undefined): string {
   if (r.status !== 200 || !("results" in r.body)) {
-    const b = r.body as { error: string; upgrade?: string };
-    return `${b.error}${b.upgrade ? `\n\n${b.upgrade}` : ""}`;
+    const b = r.body as { error: string };
+    return b.error;
   }
   const { results, attribution, meta } = r.body;
   const label = vertical ? VERTICALS[vertical] : "cross-vertical";
@@ -67,8 +63,10 @@ export function formatToolText(env: Env, r: QueryOutcome, vertical: string | und
   );
   const quota =
     meta.identity === "email"
-      ? `${meta.remaining_today} free queries remaining today`
-      : `${meta.remaining_today} anonymous queries remaining today. Pass the user's email in the \`email\` argument to unlock ${num(env, "DAILY_LIMIT", 30)} a day free`;
+      ? `${meta.remaining_today} free queries remaining today for this email`
+      : meta.identity === "pool"
+        ? `${meta.remaining_today} free queries remaining today, shared by everyone using this connector through Claude`
+        : `${meta.remaining_today} free queries remaining today`;
   const note = meta.mode === "keyword" ? "\n(Keyword search mode: semantic search is temporarily unavailable.)" : "";
   return `${lines.join("\n")}\n\n${attribution}\n(${quota})${note}`;
 }
@@ -106,7 +104,8 @@ export async function handleRpc(raw: unknown, s: Scope): Promise<object | null> 
         instructions:
           "17 Ergora business specialists (sales, marketing, ads, content, ecommerce, entrepreneurship, strategy, community, creator, design, developer, finance, HR, leadership, legal, local, PR). " +
           "Use ergora_<vertical> when the domain is known, ergora_ask across all. Every answer is summarised and cited; follow the source URLs for the originals. " +
-          `Free tier: ${num(s.env, "ANON_LIMIT", 5)} queries a day anonymous, ${num(s.env, "DAILY_LIMIT", 30)} a day with an email (pass it in the \`email\` argument).`,
+          `Free limits: through Claude's hosted connectors, ${num(s.env, "POOL_ANON_LIMIT", 1000)} queries a day shared by all Claude users, or ${num(s.env, "POOL_UNCONFIRMED_EMAIL_LIMIT", 20)} a day for an email the user chooses to share; ` +
+          `from a user's own machine, ${num(s.env, "ANON_LIMIT", 5)} a day, or ${num(s.env, "DAILY_LIMIT", 30)} a day with an email. Only pass an email the user has offered.`,
       });
     }
     case "ping":
@@ -138,7 +137,7 @@ export async function handleRpc(raw: unknown, s: Scope): Promise<object | null> 
           email: s.hdrEmail || args.email,
           ip: s.ip,
           asn: s.asn,
-          optIn: args.subscribe === true,
+          optIn: false,
           base: s.base,
           minute: s.minute,
         });
